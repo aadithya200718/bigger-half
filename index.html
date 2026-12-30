@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bigger Half: one straight cut, and everyone gets more than their share</title>
+<meta name="description" content="Photograph a pizza or cake, say who loves which topping, and get the straight cut that gives everyone more than a fair share by their own taste.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self'">
+<meta name="theme-color" content="#ff6f9c">
+<meta property="og:title" content="Bigger Half">
+<meta property="og:description" content="69% + 72% = 1 cake. One straight cut, and you both get the bigger half.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aadithya200718.github.io/bigger-half/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="stage" id="stage" aria-label="The food and where to cut it">
+    <canvas id="canvas" tabindex="0" role="img" aria-label="Food with the cut drawn on it. Drag the round handles, or use the arrow keys, to move the first cut."></canvas>
+    <header>
+      <p class="brand">Bigger Half</p>
+      <h1 id="sum" aria-live="polite">&nbsp;</h1>
+      <p id="claim"></p>
+    </header>
+    <button id="best" class="btn" hidden>Back to the best cut</button>
+  </section>
+
+  <section class="panel" id="panel" aria-label="Controls">
+    <div id="view-cut">
+      <div class="row">
+        <button class="btn main" id="own">Cut my own food</button>
+        <button class="btn" id="again">Another example</button>
+      </div>
+      <p class="quiet" id="source"></p>
+
+      <h2>Who loves what?</h2>
+      <p class="quiet" id="taste-hint">Tap a topping to change how much that person wants it.</p>
+      <div id="people"></div>
+      <button class="btn" id="add">Add a person</button>
+
+      <fieldset class="modes">
+        <legend>How to share</legend>
+        <label><input type="radio" name="mode" value="taste" checked><span>By taste</span></label>
+        <label><input type="radio" name="mode" value="equal"><span>Identical pieces</span></label>
+      </fieldset>
+
+      <h2>The verdict</h2>
+      <ul id="verdict"></ul>
+      <div class="scroll"><table id="table"></table></div>
+
+      <h2>Where the knife goes</h2>
+      <div id="guide"></div>
+      <div class="row">
+        <button class="btn" id="lineup">Line up over the real thing</button>
+        <button class="btn" id="save">Save the picture</button>
+      </div>
+
+      <h2>How is this possible?</h2>
+      <p>You and a friend don't want the same bites. If you'd trade frosting for strawberries and they'd trade the other way, a cut that sends each topping to the person who loves it leaves you both with more than half <em>of what you care about</em>.</p>
+      <p>The app checks thousands of straight lines through the photo and keeps the one where the least happy person is happiest. Some cut always gives everyone at least a fair share, even when your tastes match.</p>
+      <p>It sees only the top, so it assumes even thickness. It also believes whatever you tell it about your tastes.</p>
+      <p class="quiet">Photos never leave your device. <a href="https://github.com/aadithya200718/bigger-half">Source code on GitHub</a>, MIT licence.</p>
+    </div>
+
+    <div id="view-edit" hidden>
+      <h2>Show me what’s on it</h2>
+      <p id="edit-hint" class="quiet"></p>
+      <div class="tools" role="group" aria-label="Editing tool">
+        <button data-tool="outline" aria-pressed="true">Circle the food</button>
+        <button data-tool="tap" aria-pressed="false">Tap a topping</button>
+        <button data-tool="paint" aria-pressed="false">Paint</button>
+        <button data-tool="erase" aria-pressed="false">Erase</button>
+      </div>
+      <div id="ingredients"></div>
+      <div class="row">
+        <button class="btn main" id="cut-it">Cut it</button>
+        <button class="btn" id="retake">Use another photo</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="camera" aria-label="Camera">
+  <div class="viewfinder"><video id="video" playsinline muted></video><canvas id="overlay"></canvas></div>
+  <p id="cam-msg" role="status"></p>
+  <div class="row">
+    <button class="btn main" id="shoot">Take the photo</button>
+    <button class="btn" id="pick">Choose a photo</button>
+    <button class="btn" id="close-cam">Close</button>
+  </div>
+</dialog>
+<input type="file" id="file" accept="image/*" hidden>
+<noscript>Bigger Half needs JavaScript to read the photo on your device.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

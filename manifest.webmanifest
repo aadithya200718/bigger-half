@@ -1,0 +1,1 @@
+{ "name": "Bigger Half", "short_name": "Bigger Half", "description": "One straight cut, and everyone gets more than a fair share.", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#ff6f9c", "theme_color": "#ff6f9c", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }] }
