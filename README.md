@@ -1,6 +1,6 @@
 # Bigger Half
 
-**One straight cut, and you both get more than half.**
+*One straight cut, and you both get more than half.**
 
 [Open the app](https://aadithya200718.github.io/bigger-half/)
 
@@ -39,7 +39,7 @@ Plain HTML, CSS and JavaScript, with no build step and no dependencies.
 ```sh
 npm run serve   # http://localhost:8123 (needs Python)
 npm test        # needs Node 22 or newer
-```
+``
 
 | File | Job |
 | --- | --- |
